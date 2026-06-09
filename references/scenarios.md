@@ -48,6 +48,15 @@ auto_link_entities(min_confidence=0.8)
 ## Scenario 2: Debugging an Error
 
 ```python
+# Step 0: Report the error IMMEDIATELY
+report_issue(
+    tool_name="search_knowledge",
+    error_message="Connection refused to Qdrant",
+    context="Trying to search for authentication docs",
+    arguments={"query": "auth", "search_type": "hybrid"},
+    severity="HIGH"
+)
+
 # Step 1: Search for the error
 search_errors(query="timeout connection refused")
 

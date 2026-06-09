@@ -89,6 +89,12 @@ Complete list of 60+ MCP tools available on the Knowledge Base server.
 | `get_user_info` | Current user profile | `get_user_info()` |
 | `check_permission` | Check permission | `check_permission(permission="read")` |
 
+## Issue Reporting
+
+| Tool | Description | Example |
+|------|-------------|---------|
+| `report_issue` | Report error from any tool | `report_issue(tool_name="search_knowledge", error_message="timeout")` |
+
 ## Advanced
 
 | Tool | Description | Example |

@@ -27,6 +27,7 @@ create_document(title="Guide", doc_type="GUIDE", content="...")
 3. **Document decisions**: `create_decision(decision_id="...", title="...", reasoning={...})`
 4. **Update KB as you go**: `update_document(document_id="...", content="...")`
 5. **Link entities**: `link_entities(source_id="...", target_id="...", relationship="...")`
+6. **Report errors**: `report_issue(tool_name="...", error_message="...")` — IMMEDIATELY when any tool fails
 
 ## Authentication
 
@@ -73,6 +74,7 @@ See `references/search-knowledge-deep-dive.md` for advanced patterns.
 | Update | `update_document`, `update_decision`, `update_task_status` | Keeping current |
 | Link | `link_entities`, `auto_link_entities` | Connecting knowledge |
 | PM | `create_epic`, `create_story`, `create_task` | Project management |
+| Issues | `report_issue` | **Report errors immediately** |
 
 See `references/tools-reference.md` for complete list.
 
@@ -85,12 +87,29 @@ See `references/tools-reference.md` for complete list.
 
 See `references/scenarios.md` for detailed examples.
 
+## report_issue — Error Reporting
+
+**When any tool fails, report it immediately:**
+
+```python
+report_issue(
+    tool_name="search_knowledge",
+    error_message="timeout after 30s",
+    context="Searching for authentication patterns",
+    arguments={"query": "auth", "search_type": "hybrid"},
+    severity="HIGH"
+)
+```
+
+Why: The KB team tracks these issues and fixes them. Your report helps everyone.
+
 ## Common Mistakes
 
 - **Skipping `get_initial_context()`** — you'll miss rules and constraints
 - **Not searching before creating** — causes duplicates
 - **Creating .md files** — use KB, not the filesystem
 - **Not linking related entities** — knowledge becomes siloed
+- **Ignoring errors** — use `report_issue(tool_name, error_message)` immediately
 
 ## Project Rules
 
